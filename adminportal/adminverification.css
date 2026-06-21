@@ -1,0 +1,128 @@
+/* --- Admin Portal Container --- */
+.admin-portal {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.admin-portal h2 {
+    color: #333;
+    border-bottom: 2px solid #2f80ed;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* --- Individual Claim Card --- */
+.admin-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+}
+
+.admin-card:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+/* --- Layout: Flexbox for Details vs Image --- */
+.admin-flex {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking on small screens */
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.details {
+    flex: 2; /* Text takes up more space */
+}
+
+.details p {
+    margin: 8px 0;
+    font-size: 1rem;
+    color: #555;
+}
+
+.details strong {
+    color: #222;
+}
+
+/* --- Image Viewer Styling --- */
+.image-viewer {
+    flex: 1; /* Image takes up less space */
+    text-align: center;
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.proof-img {
+    width: 100%;
+    max-width: 200px;
+    height: 150px;
+    object-fit: cover; /* Prevents image stretching */
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: zoom-in;
+}
+
+/* --- Action Buttons --- */
+.actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.approve, .reject {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.approve {
+    background-color: #27ae60;
+    color: white;
+}
+
+.approve:hover {
+    background-color: #219150;
+}
+
+.reject {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.reject:hover {
+    background-color: #c0392b;
+}
+
+/* --- Responsive View --- */
+@media (max-width: 600px) {
+    .admin-flex {
+        flex-direction: column;
+    }
+    .proof-img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+#emptyMessage {
+    background: #ffffff;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#emptyMessage h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #27ae60;
+}

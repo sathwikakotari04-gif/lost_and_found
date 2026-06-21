@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Tracker</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="selection-screen" class="screen">
+            <h1>Welcome to Lost & Found</h1>
+            <p>Please select your portal to continue</p>
+            <div class="card-container">
+                <div class="card" onclick="showLogin('admin')">
+                    <div class="icon">🛡️</div>
+                    <h2>Admin Portal</h2>
+                    <p>Manage reports and users</p>
+                </div>
+                <div class="card" onclick="showLogin('user')">
+                    <div class="icon">👤</div>
+                    <h2>User Portal</h2>
+                    <p>Report or find lost items</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="login-screen" class="screen hidden">
+            <div class="login-box">
+                <button class="back-btn" onclick="goBack()">← Back</button>
+                <h2 id="login-title">Login</h2>
+                <form id="login-form" action="admin.html" method="post">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                   
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button  onclick="sign()" class="login-btn" id="anchor-login" style="text-decoration: none; display: block; text-align: center;">login</button>
+                    
+                </form>
+                
+                <div id="signup-link" class="signup-footer">
+                    <p>New here? <a href="#">Create new account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin1.js"></script>
+</body>
+</html>

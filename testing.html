@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LostFound | User Portal</title>
+    <link rel="stylesheet" href="testing.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <header class="constant-bar">
+        <div class="logo">LostFound</div>
+        <div class="header-right">
+            <div class="user-account">
+                <span class="material-icons">account_circle</span>
+                <span>Account Details</span>
+            </div>
+            <button class="btn-back" onclick="location.reload()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="welcome-header">
+            <div class="welcome-text">
+                <h1 id="greeting">Welcome back, User!</h1>
+                <p>Track your lost items and help others find theirs.</p>
+            </div>
+            <button class="btn-report" onclick="toggleModal()">+ Report Item</button>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card"><h3>2</h3><p>Items Lost</p></div>
+            <div class="stat-card"><h3>1</h3><p>Items Found</p></div>
+            <div class="stat-card"><h3>3</h3><p>Reunited</p></div>
+            <div class="stat-card"><h3>1</h3><p>Active Reports</p></div>
+        </section>
+
+        <section class="search-section">
+            <div class="search-container">
+                <span class="material-icons">search</span>
+                <input type="text" id="itemSearch" placeholder="Search by name, category, or location..." onkeyup="filterItems()">
+            </div>
+        </section>
+
+        <nav class="tab-navigation">
+            <button class="tab-link active" onclick="switchTab(event, 'browse')">Browse All</button>
+            <div class="dropdown">
+                <button class="tab-link">My Reports <span class="material-icons">expand_more</span></button>
+                <div class="dropdown-content">
+                    <a href="#" onclick="switchTab(event, 'my-lost')">My Lost Items</a>
+                    <a href="#" onclick="switchTab(event, 'my-found')">Items I Found</a>
+                </div>
+            </div>
+        </nav>
+
+        <div id="item-feed" class="item-grid">
+            </div>
+    </main>
+
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>New Report</h2>
+                <button class="close-btn" onclick="toggleModal()">&times;</button>
+            </div>
+            <form id="report-form" onsubmit="handleFormSubmit(event)">
+                <input type="text" id="itemName" placeholder="Item Name (e.g. iPhone 13)" required>
+                <select id="itemCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="wallets">Wallets/Keys</option>
+                    <option value="pets">Pets</option>
+                    <option value="documents">Documents</option>
+                    <option value="jewelry">Jewelry</option>
+                    <option value="bags">Bags</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="radio-row">
+                    <label><input type="radio" name="type" value="Lost" checked> Lost</label>
+                    <label><input type="radio" name="type" value="Found"> Found</label>
+                </div>
+                <input type="text" id="itemLocation" placeholder="Location (e.g. Library)" required>
+                <textarea id="itemDescription" placeholder="Describe the item..." rows="3"></textarea>
+                
+                <div class="image-upload-area">
+                    <label for="itemImageUpload" class="upload-button">
+                        <span class="material-icons">cloud_upload</span> Upload Image
+                    </label>
+                    <input type="file" id="itemImageUpload" accept="image/*" onchange="previewUploadImage(event)">
+                    <img id="imagePreview" src="#" alt="Image Preview" class="hidden">
+                </div>
+                <button type="submit" class="btn-primary">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="testing.js"></script>
+</body>
+</html>

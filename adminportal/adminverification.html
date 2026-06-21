@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="adminverification.css">
+<div class="admin-card">
+    <h3>New Claim Request</h3>
+    <div class="admin-flex">
+        <div class="details">
+            <p><strong>User:</strong> John Doe</p>
+            <p><strong>Answer:</strong> "It's a blue wallet with a gym card."</p>
+        </div>
+        
+        <div class="image-viewer">
+            <p><strong>Uploaded Proof:</strong></p>
+            <img id="adminViewImage" src="placeholder.jpg" class="proof-img">
+        </div>
+    </div>
+    <div class="actions">
+        <button class="approve" onclick="resolveClaim('claim-1')">Approve</button>
+                <button class="reject" onclick="resolveClaim('claim-1')">Reject</button>
+    </div>
+</div>
+<div id="emptyMessage" style="display: none; text-align: center; padding: 40px; color: #888;">
+        <h3>✅ No pending request approvals</h3>
+        <p>You're all caught up!</p>
+    </div>
+</div>
+

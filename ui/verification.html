@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Lost & Found Tracker</title>
+    <link rel="stylesheet" href="verification.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Items Found Nearby</h2>
+        
+        <div class="item-card">
+            <div class="status-tag">Found</div>
+            <img src="https://via.placeholder.com/150" alt="Found Item" class="item-img">
+            <h3>Blue Leather Wallet</h3>
+            <p><strong>Location:</strong> Central Park Mall</p>
+            <p><strong>Date:</strong> Oct 24, 2025</p>
+            <button class="claim-btn" onclick="openVerification()">Claim This Item</button>
+        </div>
+    </div>
+
+    <div id="verifyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVerification()">&times;</span>
+            <h3>Verify Ownership</h3>
+            <p>To protect the owner, please answer the finder's security question:</p>
+            
+            <div class="verification-box">
+                <p class="security-question"><strong>Question:</strong> "What is the specific brand of the transit card inside this wallet?"</p>
+                <textarea id="claimAnswer" placeholder="Type your answer here..."></textarea>
+                <button class="submit-btn" onclick="submitClaim()">Submit Claim Request</button>
+            </div>
+            
+            <p id="statusMsg" class="hidden"></p>
+        </div>
+    </div>
+
+    <script src="verification.js"></script>
+</body>
+</html>

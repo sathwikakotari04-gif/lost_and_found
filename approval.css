@@ -1,0 +1,31 @@
+.verification-basis {
+    background: #fff8e1; /* Light yellow to highlight the proof */
+    padding: 15px;
+    border-left: 5px solid #ffc107;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+.user-answer {
+    font-style: italic;
+    color: #444;
+}
+
+.btn-approve {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-reject {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}

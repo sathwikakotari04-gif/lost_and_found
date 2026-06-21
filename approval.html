@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="approval.css">
+<div class="admin-container">
+    <h2>Pending Approvals</h2>
+    
+    <div id="claims-list">
+        <div class="admin-card" id="claim-card-101">
+            <div class="item-header">
+                <h3>Blue iPhone 13</h3>
+                <span class="badge">Verification Required</span>
+            </div>
+            
+            <div class="verification-basis">
+                <p><strong>Question:</strong> Are there any unique marks?</p>
+                <p class="user-answer"><strong>User's Answer:</strong> "The screen has a small crack on the top right."</p>
+            </div>
+
+            <div class="admin-actions">
+                <button class="btn-approve" onclick="processClaim(101, 'approve')">Approve Claim</button>
+                <button class="btn-reject" onclick="processClaim(101, 'reject')">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="no-request-msg" style="display:none; text-align:center; padding: 50px;">
+        <span class="material-icons" style="font-size: 48px; color: green;">check_circle</span>
+        <p>No pending request approvals.</p>
+    </div>
+</div>
+<script src="approval.js"></script>

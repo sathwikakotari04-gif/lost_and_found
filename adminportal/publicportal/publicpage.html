@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Items | Recovery Portal</title>
+    <style>
+        :root {
+            --primary: #4338ca;
+            --lost-red: #f43f5e;
+            --found-green: #10b981;
+            --dark: #1e293b;
+            --gray: #64748b;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; margin: 0; color: var(--dark); }
+
+        /* Branding Header */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #334155 100%);
+            color: white; padding: 50px 20px; text-align: center;
+            border-bottom: 5px solid var(--primary);
+        }
+
+        .container { max-width: 1200px; margin: -30px auto 60px; padding: 0 20px; }
+
+        .controls {
+            background: white; padding: 25px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: flex; flex-wrap: wrap; gap: 15px; align-items: center;
+        }
+
+        #searchBar { flex-grow: 1; padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px; outline: none; font-size: 16px; }
+
+        .form-section { display: none; background: white; padding: 35px; border-radius: 24px; margin-top: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .lost-header { border-top: 8px solid var(--lost-red); }
+        .found-header { border-top: 8px solid var(--found-green); }
+
+        .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .input-box { display: flex; flex-direction: column; gap: 8px; }
+        .input-box label { font-size: 13px; font-weight: 700; color: var(--gray); }
+
+        input, select, textarea { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+
+        .img-container { height: 220px; position: relative; background: #000; }
+        .item-img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .security-blur { filter: blur(30px) brightness(0.7); }
+        
+        .type-tag { position: absolute; top: 15px; left: 15px; padding: 6px 15px; border-radius: 50px; color: white; font-size: 11px; font-weight: 800; }
+        .tag-lost { background: var(--lost-red); }
+        .tag-found { background: var(--found-green); }
+
+        .content { padding: 25px; }
+        .audit-info { background: #f1f5f9; padding: 15px; border-radius: 15px; margin: 15px 0; font-size: 13px; color: #475569; border: 1px dashed #cbd5e1; line-height: 1.6; }
+
+        .btn { border: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-claim { background: var(--primary); color: white; width: 100%; }
+        .btn-staff { background: var(--dark); color: white; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-box { background: white; padding: 40px; border-radius: 30px; width: 380px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="margin:0; font-size: 2.8rem;">Lost & Found Items</h1>
+    <p style="opacity: 0.7;">Central Missing Property & Found Item Registry</p>
+</header>
+
+<div class="container">
+    <div class="controls">
+        <input type="text" id="searchBar" placeholder="Search by item, location, or date..." onkeyup="render()">
+        <button class="btn" style="background: var(--lost-red); color:white;" onclick="toggleForm('lostForm')">+ Report Lost Item</button>
+        <button class="btn" style="background: var(--found-green); color:white;" onclick="toggleForm('foundForm')">+ Report Found Item</button>
+        <button class="btn btn-staff" id="adminBtn" onclick="openModal()">Staff Login</button>
+    </div>
+
+    <div id="lostForm" class="form-section lost-header">
+        <h2 style="margin-top:0; color: var(--lost-red);">🔍 Report a Missing Item</h2>
+        <div class="report-grid">
+            <div class="input-box"><label>Item Name</label><input type="text" id="lName"></div>
+            <div class="input-box"><label>Where was it lost?</label><input type="text" id="lLoc"></div>
+            <div class="input-box"><label>Date Lost</label><input type="date" id="lDate"></div>
+            <div class="input-box"><label>Time Lost</label><input type="time" id="lTime"></div>
+            <div class="input-box" style="grid-column: span 2;"><label>Identifying Features</label><textarea id="lFeatures" placeholder="Color, brand, unique marks..."></textarea></div>
+        </div>
+        <button class="btn btn-claim" style="margin-top:20px; background:var(--lost-red)" onclick="addItem('LOST')">Post Missing Report</button>
+    </div>
+
+    <div id="foundForm" class="form-section found-header">
+        <h2 style="margin-top:0; color: var(--found-green);">📑 Report a Found Item</h2>
+        <div class="report-grid">
+            <div class="input-box"><label>Item Name</label><input type="text" id="fName"></div>
+            <div class="input-box"><label>Found Location</label><input type="text" id="fLoc"></div>
+            <div class="input-box"><label>Date Found</label><input type="date" id="fDate"></div>
+            <div class="input-box"><label>Time Found</label><input type="time" id="fTime"></div>
+            <div class="input-box"><label>Image URL</label><input type="text" id="fImg"></div>
+            <div class="input-box" style="grid-column: span 2;"><label>Secret Detail (Verification Key)</label><textarea id="fSecret" placeholder="Something only the owner would know..."></textarea></div>
+        </div>
+        <button class="btn btn-claim" style="margin-top:20px; background:var(--found-green)" onclick="addItem('FOUND')">Submit Found Report</button>
+    </div>
+
+    <div id="grid" class="grid"></div>
+</div>
+
+<div id="adminModal" class="modal">
+    <div class="modal-box">
+        <h2>Staff Portal</h2>
+        <input type="password" id="adminPass" style="width:100%; padding:15px; margin-bottom:20px; text-align:center;" placeholder="Enter Access Code">
+        <button class="btn btn-claim" onclick="login()">Verify & Unblur</button>
+        <button onclick="closeModal()" style="background:none; border:none; color:gray; margin-top:15px; cursor:pointer;">Cancel</button>
+    </div>
+</div>
+
+<script>
+    let isStaff = false;
+    let database = [
+        { id: 1, type: "LOST", name: "Leather Wallet", loc: "Main Entrance", date: "2023-12-18", time: "14:00", img: "", secret:"Contains a photo of a dog" },
+        { id: 2, type: "FOUND", name: "Blue Backpack", loc: "Table 4, Cafeteria", date: "2023-12-19", time: "09:30", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500", secret: "Keychain with a red star" }
+    ];
+
+    function render() {
+        const grid = document.getElementById('grid');
+        const q = document.getElementById('searchBar').value.toLowerCase();
+        const filtered = database.filter(i => i.name.toLowerCase().includes(q) || i.loc.toLowerCase().includes(q));
+
+        grid.innerHTML = filtered.map(i => `
+            <div class="card">
+                <div class="img-container">
+                    <img src="${i.img || 'https://via.placeholder.com/500?text=No+Photo'}" class="item-img ${!isStaff && i.type === 'FOUND' ? 'security-blur' : ''}">
+                    <div class="type-tag ${i.type === 'LOST' ? 'tag-lost' : 'tag-found'}">${i.type}</div>
+                </div>
+                <div class="content">
+                    <h3 style="margin:0">${i.name}</h3>
+                    <div class="audit-info">
+                        📍 <b>Location:</b> ${i.loc}<br>
+                        📅 <b>Date:</b> ${i.date}<br>
+                        ⏰ <b>Time:</b> ${i.time}
+                    </div>
+                    <button class="btn btn-claim" onclick="${i.type === 'FOUND' ? verifyClaim($,{id}) : alert('Report to staff if found.')}">
+                        ${i.type === 'FOUND' ? 'Is this yours? Claim' : 'Report Discovery'}
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleForm(id) {
+        document.getElementById('lostForm').style.display = 'none';
+        document.getElementById('foundForm').style.display = 'none';
+        document.getElementById(id).style.display = 'block';
+    }
+
+    function addItem(type) {
+        const p = type === 'LOST' ? 'l' : 'f';
+        const newItem = {
+            id: Date.now(), type: type,
+            name: document.getElementById(p + 'Name').value,
+            loc: document.getElementById(p + 'Loc').value,
+            date: document.getElementById(p + 'Date').value,
+            time: document.getElementById(p + 'Time').value,
+            img: type === 'FOUND' ? document.getElementById('fImg').value : "",
+            secret: document.getElementById(type === 'LOST' ? 'lFeatures' : 'fSecret').value
+        };
+        if(!newItem.name || !newItem.loc) return alert("Please fill Name and Location");
+        database.unshift(newItem); render(); toggleForm('none');
+    }
+
+    function login() {
+        if(document.getElementById('adminPass').value === "admin123") {
+            isStaff = true; render(); closeModal();
+            document.getElementById('adminBtn').innerText = "Staff: Authenticated";
+            document.getElementById('adminBtn').style.background = "#10b981";
+        } else alert("Invalid Code");
+    }
+
+    function verifyClaim(id) {
+        const item = database.find(x => x.id === id); const proof = prompt("SECURITY: Describe a unique secret detail about this item:");
+        if(!proof) return;
+        const keywords = item.secret.toLowerCase().split(' ');
+        const match = keywords.some(k => k.length > 3 && proof.toLowerCase().includes(k));
+        alert(match ? "✅ VERIFIED: Description matches our audit records." : "❌ REJECTED: Details do not match.");
+    }
+
+    function openModal() { document.getElementById('adminModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('adminModal').style.display = 'none'; }
+    render();
+</script>
+</body>
+</html>
